@@ -1,0 +1,6 @@
+model,params_M,train_min,steps_to_best,total_steps,greedy_ms_per_word,beam_ms_per_word
+GRU,3.024,23.649,26032.5,29592.5,0.033,0.276
+GRU + attention,3.221,26.763,22917.5,26477.5,0.039,0.301
+LSTM,4.043,18.023,17800.0,21360.0,0.036,0.289
+LSTM + attention,4.24,26.075,20692.5,24252.5,0.042,0.301
+Transformer,4.769,47.499,37380.0,40000.0,0.212,1.054

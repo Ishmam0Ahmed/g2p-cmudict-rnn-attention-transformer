@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Test stress-insensitive WER (\%) on cmudict, beam size 5, mean $\pm$ std over seeds.}
+\label{tab:wer_nostress}
+\begin{tabular}{lccccc}
+\toprule
+train words & LSTM & GRU & LSTM + attention & GRU + attention & Transformer \\
+\midrule
+1k & 84.73 $\pm$ 0.40 & 83.61 $\pm$ 0.23 & 60.02 $\pm$ 0.52 & \textbf{58.87 $\pm$ 0.80} & 69.24 $\pm$ 0.91 \\
+2k & 74.71 $\pm$ 1.08 & 72.55 $\pm$ 0.11 & 51.70 $\pm$ 0.23 & \textbf{51.07 $\pm$ 0.39} & 58.72 $\pm$ 0.37 \\
+5k & 58.69 $\pm$ 0.63 & 57.02 $\pm$ 0.58 & \textbf{43.42 $\pm$ 0.28} & 43.97 $\pm$ 0.55 & 47.72 $\pm$ 0.20 \\
+10k & 47.90 $\pm$ 0.24 & 46.77 $\pm$ 0.15 & \textbf{38.27 $\pm$ 0.37} & 38.51 $\pm$ 0.46 & 40.07 $\pm$ 0.54 \\
+20k & 39.64 $\pm$ 0.32 & 38.73 $\pm$ 0.48 & 33.57 $\pm$ 1.01 & \textbf{33.42 $\pm$ 0.05} & 34.54 $\pm$ 0.62 \\
+50k & 30.60 $\pm$ 0.24 & 31.03 $\pm$ 0.16 & \textbf{27.95 $\pm$ 0.08} & 28.35 $\pm$ 0.15 & 29.53 $\pm$ 0.48 \\
+full (106k) & 25.01 $\pm$ 0.08 & 25.05 $\pm$ 0.15 & \textbf{23.51 $\pm$ 0.16} & 24.00 $\pm$ 0.17 & 25.46 $\pm$ 0.27 \\
+\bottomrule
+\end{tabular}
+\end{table}

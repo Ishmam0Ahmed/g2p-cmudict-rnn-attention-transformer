@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Grapheme-to-Phoneme Conversion on CMUdict: RNNs, Attention and Transformers"
+type: software
+authors:
+  - family-names: Ahmed
+    given-names: Ishmam
+    affiliation: East West University
+repository-code: "https://github.com/Ishmam0Ahmed/g2p-cmudict-rnn-attention-transformer"
+license: MIT
+date-released: 2026-12-18
+keywords:
+  - grapheme-to-phoneme
+  - sequence-to-sequence
+  - attention
+  - transformer
+  - lstm
+  - gru
+  - cmudict
+  - pytorch

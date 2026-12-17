@@ -1,0 +1,4 @@
+split,words,pronunciations,multi_pron_words,pct_multi,mean_word_len,mean_pron_len,max_word_len
+train,106187,113855,7112,6.7,7.47,6.37,28
+dev,6246,6709,429,6.87,7.47,6.37,18
+test,12493,13407,842,6.74,7.46,6.38,20

@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Test WER (\%) on cmudict, beam size 5, mean $\pm$ std over seeds.}
+\label{tab:wer}
+\begin{tabular}{lccccc}
+\toprule
+train words & LSTM & GRU & LSTM + attention & GRU + attention & Transformer \\
+\midrule
+1k & 85.27 $\pm$ 0.32 & 84.25 $\pm$ 0.33 & 63.96 $\pm$ 0.53 & \textbf{62.88 $\pm$ 1.18} & 71.66 $\pm$ 0.90 \\
+2k & 75.71 $\pm$ 0.85 & 73.60 $\pm$ 0.03 & 56.36 $\pm$ 0.20 & \textbf{55.80 $\pm$ 0.05} & 62.21 $\pm$ 0.50 \\
+5k & 60.96 $\pm$ 0.46 & 59.28 $\pm$ 0.40 & \textbf{48.26 $\pm$ 0.32} & 48.82 $\pm$ 0.43 & 52.08 $\pm$ 0.35 \\
+10k & 51.19 $\pm$ 0.34 & 50.10 $\pm$ 0.29 & \textbf{43.49 $\pm$ 0.06} & 43.67 $\pm$ 0.20 & 45.07 $\pm$ 0.20 \\
+20k & 43.92 $\pm$ 0.24 & 42.95 $\pm$ 0.39 & 38.81 $\pm$ 0.93 & \textbf{38.73 $\pm$ 0.19} & 39.64 $\pm$ 0.61 \\
+50k & 35.11 $\pm$ 0.24 & 35.42 $\pm$ 0.10 & \textbf{32.98 $\pm$ 0.15} & 33.34 $\pm$ 0.20 & 34.57 $\pm$ 0.31 \\
+full (106k) & 29.07 $\pm$ 0.06 & 29.08 $\pm$ 0.12 & \textbf{28.09 $\pm$ 0.08} & 28.64 $\pm$ 0.20 & 30.37 $\pm$ 0.31 \\
+\bottomrule
+\end{tabular}
+\end{table}

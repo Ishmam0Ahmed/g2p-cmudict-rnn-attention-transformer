@@ -1,0 +1,7 @@
+model,label,params,params (M)
+lstm,LSTM,4042825,4.04
+gru,GRU,3023689,3.02
+lstm_attn,LSTM + attention,4239945,4.24
+gru_attn,GRU + attention,3220809,3.22
+transformer,Transformer,4769353,4.77
+lstm_attn_mult,LSTM + mult. attention,4173897,4.17

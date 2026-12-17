@@ -1,0 +1,13 @@
+LSTM,GRU,LSTM + attention,GRU + attention,Transformer
+AH0 → IH0 (210),AH0 → IH0 (208),AH0 → IH0 (225),AH0 → IH0 (197),AH0 → IH0 (210)
+IH0 → AH0 (206),IH0 → AH0 (183),IH0 → AH0 (178),IH0 → AH0 (189),IH0 → AH0 (197)
+R → ER0 (127),R → ER0 (119),R → ER0 (118),R → ER0 (130),R → ER0 (143)
+Z → S (114),Z → S (107),Z → S (95),Z → S (102),S → Z (119)
+S → Z (88),S → Z (96),S → Z (88),S → Z (87),Z → S (96)
+ER0 → R (83),AA0 → AH0 (76),ER0 → R (81),IY2 → IY0 (84),AA1 → AH0 (92)
+AA0 → AH0 (77),ER0 → R (74),AA0 → AH0 (77),ER0 → R (81),ER0 → R (87)
+IY2 → IY0 (66),AO1 → AA1 (65),IY2 → IY0 (69),AA0 → AH0 (79),IY2 → IY0 (83)
+AA1 → AH0 (62),AH0 → AA0 (65),AA1 → AH0 (63),AA1 → AH0 (66),AA0 → AH0 (76)
+AO1 → AA1 (62),IY2 → IY0 (65),AH0 → AA0 (60),OW2 → OW0 (59),AO1 → AA1 (68)
+AA1 → AE1 (62),AA1 → AH0 (64),AH0 → AE1 (60),IY0 → IH0 (58),AH0 → AE1 (64)
+AH0 → AA0 (54),AA1 → AE1 (62),AA1 → AE1 (58),AO1 → AA1 (57),IY0 → ∅ (64)

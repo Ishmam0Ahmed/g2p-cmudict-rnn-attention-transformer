@@ -1,0 +1,6 @@
+model,WER beam=1,WER beam=3,WER beam=5,WER beam=10
+GRU,29.22,29.02,29.0,29.0
+GRU + attention,28.72,28.5,28.5,28.5
+LSTM,29.34,29.02,29.02,29.02
+LSTM + attention,28.43,28.15,28.14,28.14
+Transformer,30.87,30.59,30.59,30.59
