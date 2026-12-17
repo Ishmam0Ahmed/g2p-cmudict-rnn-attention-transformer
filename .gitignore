@@ -1,0 +1,27 @@
+# Model checkpoints (too large for the repository)
+*.pt
+*.pth
+*.ckpt
+
+# Uncompressed predictions: the repository keeps the .tsv.gz versions
+g2p_outputs/runs/*/test_predictions.tsv
+
+# Smoke-test outputs and the downloaded dictionary cache
+g2p_outputs_quick/
+g2p_outputs/data/
+
+# Archives exported from Kaggle
+*.zip
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
