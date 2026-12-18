@@ -9,6 +9,10 @@
 
 How should a computer pronounce a word it has never seen? This project trains five sequence-to-sequence models to turn English spellings into ARPAbet pronunciations (`cat → K AE1 T`). It then measures how each model copes as the training data shrinks from the full CMU Pronouncing Dictionary (106k words) down to 1,000 words.
 
+### ▶️ [Try it live: see how each model pronounces any test word](https://ishmam0ahmed.github.io/g2p-cmudict-rnn-attention-transformer/)
+
+Type one of the 12,493 held-out words and slide the training size from 1k to 106k words to watch all five models learn to pronounce it, with every wrong phoneme marked.
+
 Mini project for **CSE475 Machine Learning** at East West University, Dhaka. 🎥 [Watch the video walkthrough](https://youtu.be/H3jEYB1GF8o).
 
 <p align="center">
@@ -141,6 +145,8 @@ g2p-cmudict-rnn-attention-transformer/
 │   ├── splits/                                   # exact train/dev/test word lists
 │   ├── runs/<run_id>/                            # metrics, training history, predictions
 │   └── README.md                                 # guide to every output file
+├── index.html                                    # live demo page (GitHub Pages)
+├── site/                                         # demo code; data/predictions.json packs seed 1's test predictions
 ├── requirements.txt
 ├── CITATION.cff
 ├── LICENSE

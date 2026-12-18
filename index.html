@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How five neural networks learn to pronounce English, by Ishmam Ahmed</title>
+  <meta name="description" content="Grapheme-to-phoneme conversion on CMUdict: LSTM, GRU, attention and Transformer models compared over 70 training runs. Type any test word and see each model's pronunciation. Made by Ishmam Ahmed.">
+  <meta name="author" content="Ishmam Ahmed">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316181d'/%3E%3Cpath d='M8 21V11m4 7v-4m4 8V10m4 9v-6m4 5v-2' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand">G2P on CMUdict</span>
+    <nav>
+      <span>Made by <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a></span>
+      <a href="https://youtu.be/H3jEYB1GF8o">Video walkthrough</a>
+      <a href="https://github.com/Ishmam0Ahmed/g2p-cmudict-rnn-attention-transformer">Source code</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>How would a computer say a word it has never seen?</h1>
+      <p>I trained five sequence-to-sequence models to turn English spellings into pronunciations, then starved them of data, from the full 106,000-word CMU Pronouncing Dictionary down to 1,000 words. Every word below was held out from training. Pick one and slide the training size to watch each model learn.</p>
+    </section>
+
+    <section class="tool" aria-labelledby="tool-title">
+      <h2 id="tool-title" class="sr-only">Pronounce a test word</h2>
+      <div class="controls">
+        <form id="word-form" class="word-form" autocomplete="off" role="search">
+          <label for="word">Word</label>
+          <div class="combo">
+            <input id="word" placeholder="Try: european, oughtn't, anaphora" spellcheck="false" autocapitalize="off" aria-autocomplete="list" aria-controls="suggest">
+            <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+          </div>
+          <button type="submit" class="btn">Show</button>
+          <button type="button" class="btn ghost" id="random">Random word</button>
+        </form>
+        <div class="size-control">
+          <label for="size">Training data: <output id="size-out"></output></label>
+          <input type="range" id="size" min="0" max="6" step="1" value="6" list="size-ticks">
+          <div class="ticks" aria-hidden="true"><span>1k</span><span>2k</span><span>5k</span><span>10k</span><span>20k</span><span>50k</span><span>106k</span></div>
+          <p class="size-summary" id="size-summary"></p>
+        </div>
+      </div>
+      <div class="pron" id="pron" aria-live="polite"></div>
+      <p class="fine">Pronunciations use ARPAbet; hover a phoneme for an example word. Digits mark stress: 1 primary, 2 secondary, 0 none. Predictions are from seed 1 with beam search (K = 5).</p>
+    </section>
+
+    <section aria-labelledby="curve-title">
+      <h2 id="curve-title">Attention matters most when data is scarce</h2>
+      <p class="lede">With 1,000 training words, adding attention cuts the word error rate by about 21 points for both the LSTM and the GRU. With the full dictionary the gap almost closes. The Transformer never catches the attention RNNs: it trails them at every size.</p>
+      <div class="chart-head">
+        <div class="legend" id="legend"></div>
+        <div class="segmented" role="group" aria-label="Measure">
+          <button type="button" data-measure="wer" aria-pressed="true">Word error rate</button>
+          <button type="button" data-measure="per" aria-pressed="false">Phoneme error rate</button>
+        </div>
+      </div>
+      <svg id="curve" class="chart" role="img" aria-label="Test error against training size for the five models"></svg>
+      <details class="table-view">
+        <summary>Show the numbers</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Training words</th><th>LSTM</th><th>GRU</th><th>LSTM + attention</th><th>GRU + attention</th><th>Transformer</th></tr></thead>
+            <tbody>
+              <tr><td>1k</td><td>85.27</td><td>84.25</td><td>63.96</td><td><b>62.88</b></td><td>71.66</td></tr>
+              <tr><td>2k</td><td>75.71</td><td>73.60</td><td>56.36</td><td><b>55.80</b></td><td>62.21</td></tr>
+              <tr><td>5k</td><td>60.96</td><td>59.28</td><td><b>48.26</b></td><td>48.82</td><td>52.08</td></tr>
+              <tr><td>10k</td><td>51.19</td><td>50.10</td><td><b>43.49</b></td><td>43.67</td><td>45.07</td></tr>
+              <tr><td>20k</td><td>43.92</td><td>42.95</td><td>38.81</td><td><b>38.73</b></td><td>39.64</td></tr>
+              <tr><td>50k</td><td>35.11</td><td>35.42</td><td><b>32.98</b></td><td>33.34</td><td>34.57</td></tr>
+              <tr><td>106k</td><td>29.07</td><td>29.08</td><td><b>28.09</b></td><td>28.64</td><td>30.37</td></tr>
+            </tbody>
+          </table>
+          <p class="fine">Word error rate (%), mean of two seeds on 12,493 test words. Bold is the best model at each size.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">What else the 70 runs showed</h2>
+      <div class="cols">
+        <div><h3>The Transformer finds answers, then ranks them wrong</h3><p>On the full data its 5-best list holds a correct pronunciation more often than any other model's (oracle WER 9.8% against 10.8%), yet its top choice is wrong more often.</p></div>
+        <div><h3>Most mistakes are vowels</h3><p>About half of all phoneme edits swap one vowel for another, led by the schwa confusion AH0 and IH0. A fifth only change a stress digit.</p></div>
+        <div><h3>Relatives help a lot</h3><p>Test words with a close relative in training, such as a plural, have 13 to 20% word error. Truly new words have 36 to 39%.</p></div>
+      </div>
+      <figure class="attn-fig">
+        <img src="g2p_outputs/figures/fig_attention_cmudict.png" alt="Cross-attention heat-maps for anaphora, argenbright and oughtn't across the models" loading="lazy">
+        <figcaption>Where each model looks while it speaks. The RNNs learn a sharp letter-by-letter alignment and skip silent letters like the <i>gh</i> in <i>argenbright</i>; the Transformer spreads its attention.</figcaption>
+      </figure>
+      <p class="links">
+        <a class="btn" href="https://youtu.be/H3jEYB1GF8o">Watch the video walkthrough</a>
+        <a class="btn ghost" href="https://github.com/Ishmam0Ahmed/g2p-cmudict-rnn-attention-transformer/tree/main/g2p_outputs">Browse every table and figure</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>CSE475 Machine Learning mini project, East West University. Trained on a Kaggle Tesla T4, about 12.7 GPU-hours. Made by <a href="https://github.com/Ishmam0Ahmed">Ishmam Ahmed</a>. CMUdict is by Carnegie Mellon University.</p>
+  </footer>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <script type="module" src="site/js/app.js"></script>
+</body>
+</html>
